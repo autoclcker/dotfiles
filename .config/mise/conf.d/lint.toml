@@ -5,6 +5,7 @@
 "pipx:pylint" = "latest"
 golangci-lint = "latest"
 hadolint = "latest"
+helm-ls = "latest"
 kubeconform = "latest"
 shellcheck = "latest"
 yamllint = "latest"

@@ -12,7 +12,7 @@ alias kc='kubectx'
 alias less='bat --plain'
 alias lR='eza --tree --color=always --icons=always'
 alias nc='ncat'
-alias pgadmin='docker run --rm -p 5432:8080 \
+alias pgadmin='docker run --rm -p 5432:80 \
     --env "PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False" \
     --env "PGADMIN_CONFIG_UPGRADE_CHECK_ENABLED=False" \
     --env "PGADMIN_CONFIG_ALLOW_SAVE_PASSWORD=False" \
@@ -20,7 +20,6 @@ alias pgadmin='docker run --rm -p 5432:8080 \
     --env "PGADMIN_CONFIG_MINIFY_PAGE=True" \
     --env "PGADMIN_DEFAULT_EMAIL=admin@gmail.com" \
     --env "PGADMIN_DEFAULT_PASSWORD=admin" \
-    --env "PGADMIN_LISTEN_PORT=8080" \
     --name pgadmin4 \
     --detach dpage/pgadmin4
 '
