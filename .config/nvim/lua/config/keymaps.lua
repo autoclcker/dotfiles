@@ -91,6 +91,7 @@ vim.keymap.set("i", "<M-k>", "<Up>", { noremap = true, silent = true, desc = "Mo
 vim.keymap.set("i", "<C-g>", "<C-t>", { noremap = true, silent = true, desc = "Indent forward " })
 
 -- Visual mode
+vim.keymap.set({ "v", "x" }, "<C-c>", "<Esc>", { desc = "Exit Visual Mode" })
 vim.keymap.set("x", "S", function()
   require("mini.surround").add("visual")
 end, { desc = "Add Surrounding in visual mode", silent = true })
