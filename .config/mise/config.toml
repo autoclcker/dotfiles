@@ -53,7 +53,7 @@ cheat = "latest"
 fastfetch = "latest"
 neovim = "latest"
 starship = "latest"
-tmux = "3.8"
+tmux = "3.8a"
 usage = "latest"
 yazi = "latest"
 

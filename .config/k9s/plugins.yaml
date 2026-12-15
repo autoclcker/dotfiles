@@ -30,7 +30,6 @@ plugins:
   clear-namespace:
     shortCut: Ctrl-L
     override: false
-    overwriteOutput: false
     confirm: true
     dangerous: false
     background: true
@@ -50,7 +49,6 @@ plugins:
   scale-reset:
     shortCut: Shift-X
     override: false
-    overwriteOutput: false
     confirm: true
     dangerous: false
     background: true
@@ -68,7 +66,6 @@ plugins:
   scale-up:
     shortCut: Shift-S
     override: true
-    overwriteOutput: false
     confirm: true
     dangerous: false
     description: Scale all pods to 1
@@ -86,7 +83,6 @@ plugins:
   increase-replicas:
     shortCut: a
     override: false
-    overwriteOutput: true
     confirm: false
     dangerous: false
     description: Increase replicas count by 1
@@ -104,7 +100,6 @@ plugins:
   decrease-replicas:
     shortCut: x
     override: false
-    overwriteOutput: true
     confirm: false
     dangerous: false
     description: Decrease replicas count by 1
@@ -122,9 +117,7 @@ plugins:
   copy-ingress-hosts:
     shortCut: c
     override: true
-    overwriteOutput: true
     confirm: false
-    dangerous: false
     description: Copy ingress hosts
     scopes:
       - ingresses
@@ -139,9 +132,7 @@ plugins:
   copy-screendump-path:
     shortCut: c
     override: true
-    overwriteOutput: true
     confirm: false
-    dangerous: false
     description: Copy screendump path
     scopes:
       - screendumps
@@ -155,7 +146,6 @@ plugins:
   kill-resource:
     shortCut: Shift-D
     override: false
-    overwriteOutput: true
     confirm: false
     dangerous: false
     description: Destroy resource

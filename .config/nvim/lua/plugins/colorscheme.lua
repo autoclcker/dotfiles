@@ -42,11 +42,9 @@ return {
           buffer_visible = {
             fg = colors.d_gray_170,
             bg = colors.d_black_30,
-            italic = true,
           },
           buffer_selected = {
             fg = white,
-            bold = true,
           },
           separator = {
             fg = { attribute = "fg", highlight = "VertSplit" },

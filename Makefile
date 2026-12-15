@@ -12,9 +12,9 @@ CONFIG_CLI_APPS := cheat mise mimeapps.list systemd
 CONFIG_GUI_APPS := autostart copyq cosmic ghostty wireshark
 CONFIG_TUI_APPS := bookokrat btop dive k9s lazydocker lazygit nvim procps tmux yazi
 
-BIN_ARR     = $(shell ls ${WRAPPERS})
+BIN_ARR     != ls ${WRAPPERS}
 CONFIG_ARR  = $(CONFIG_CLI_APPS) $(CONFIG_GUI_APPS) $(CONFIG_TUI_APPS)
-DESKTOP_ARR = $(shell ls ${PWD}/.desktop)
+DESKTOP_ARR != ls ${PWD}/.desktop
 HOME_ARR    = .bashrc .gitconfig .profile .vimrc .vscodevimrc .zshrc
 
 BIN_HOME          ?= ${HOME}/.local/bin
