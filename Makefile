@@ -4,7 +4,6 @@ all: help
 -include .ansible/Makefile
 
 DE ?= ${PWD}/scripts/installation/driver.sh
-WRAPPERS ?= ${PWD}/scripts/wrappers
 
 REMOTE_INSTALL_ENVS := ANSIBLE_HOST ANSIBLE_USER ANSIBLE_PASSWORD GITHUB_TOKEN
 
@@ -12,7 +11,7 @@ CONFIG_CLI_APPS := cheat mise mimeapps.list systemd
 CONFIG_GUI_APPS := autostart copyq cosmic ghostty wireshark
 CONFIG_TUI_APPS := bookokrat btop dive k9s lazydocker lazygit nvim procps tmux yazi
 
-BIN_ARR     != ls ${WRAPPERS}
+BIN_ARR     != ls ${PWD}/scripts/wrappers
 CONFIG_ARR  = $(CONFIG_CLI_APPS) $(CONFIG_GUI_APPS) $(CONFIG_TUI_APPS)
 DESKTOP_ARR != ls ${PWD}/.desktop
 HOME_ARR    = .bashrc .gitconfig .profile .vimrc .vscodevimrc .zshrc
@@ -98,7 +97,7 @@ sync: ### Synchronize configurations
 	@${DE} synchronize_configuration --searchpath ${PWD} --destination ${HOME} ${HOME_ARR}
 	@${DE} synchronize_configuration --searchpath ${PWD}/.config --destination ${XDG_CONFIG_HOME} ${CONFIG_ARR}
 	@${DE} synchronize_configuration --searchpath ${PWD}/.desktop --destination ${DESKTOP_APPS_HOME} ${DESKTOP_ARR}
-	@${DE} synchronize_configuration --searchpath ${WRAPPERS} --destination ${BIN_HOME} ${BIN_ARR}
+	@${DE} synchronize_configuration --searchpath ${PWD}/scripts/wrappers --destination ${BIN_HOME} ${BIN_ARR}
 .PHONY: sync
 
 upgrade: ### Upgrade setup

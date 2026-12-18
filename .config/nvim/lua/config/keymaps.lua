@@ -62,7 +62,10 @@ if vim.g.neovide then
   end, { silent = true, desc = "Decrease Neovide font size" })
   vim.keymap.set("n", "<C-=>", function()
     vim.g.neovide_scale_factor = vim.g.neovide_scale_factor + 0.1
-  end, { silent = true, desc = "Increase Neovide font size"  })
+  end, { silent = true, desc = "Increase Neovide font size" })
+  vim.keymap.set({ "n", "v", "s", "x", "o", "i", "l", "c", "t" }, "<C-S-V>", function()
+    vim.api.nvim_paste(vim.fn.getreg("+"), true, -1)
+  end, { noremap = true, silent = true, desc = "Paste system clipboard" })
 end
 vim.keymap.set("n", "<leader>=", "<cmd>LazyFormat<cr>", { desc = "Format Buffer" })
 
