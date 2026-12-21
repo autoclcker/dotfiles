@@ -4,6 +4,7 @@ all: help
 -include .ansible/Makefile
 
 DE ?= ${PWD}/scripts/installation/driver.sh
+SHELL := /bin/bash
 
 REMOTE_INSTALL_ENVS := ANSIBLE_HOST ANSIBLE_USER ANSIBLE_PASSWORD GITHUB_TOKEN
 
@@ -21,21 +22,20 @@ DESKTOP_APPS_HOME ?= ${HOME}/.local/share/applications
 OH_MY_ZSH_HOME    ?= ${HOME}/.oh-my-zsh
 XDG_CONFIG_HOME   ?= ${HOME}/.config
 
-BRANCH ?= $(shell git branch --show-current)
-REV ?= $(shell git rev-parse --short HEAD)
-SHELL := /bin/bash
+BRANCH != git branch --show-current
+REV != git rev-parse --short HEAD
 
 ansible/check-env-vars:
 	@for var in $(REMOTE_INSTALL_ENVS); do \
 		if [ -z "$${!var}" ]; then \
-			printf "=================================================================\n"; \
+			printf "===============================================================\n"; \
 			printf "❌ ERROR: Environment variable %s is not set.\n" "$$var"; \
 			printf "💡 Help: You can provide it via your shell:\n\n"; \
-			printf "export %s=%%%%YOUR_%s%%%%\n\n" "$$var" "$$var"; \
-			printf "=================================================================\n"; \
-			printf "ℹ️  Note: you must define all of the following variables:\n"; \
+			printf "export %s=%%%%YOUR_%s%%%%\n" "$$var" "$$var"; \
+			printf "===============================================================\n"; \
+			printf "ℹ️ Note: you must define all of the following variables:\n"; \
 			printf "• %s\n" $(REMOTE_INSTALL_ENVS); \
-			printf "=================================================================\n"; \
+			printf "===============================================================\n"; \
 			exit 1; \
 		fi; \
 	done
@@ -57,13 +57,13 @@ ansible/install: ansible/check-env-vars docker/build-ansible ### Install setup o
 .PHONY: ansible/install
 
 ansible/lint: ### Static analysis of Ansible manifests
-	@docker buildx build --tag ${BRANCH}/ansible-lint:${REV} --target lint --file Dockerfile.ansible .
+	@docker buildx build --tag ${BRANCH}/ansible-lint:${REV} --target lint --file Dockerfile.deploy .
 .PHONY: ansible/lint
 
 docker%: export GITHUB_TOKEN ?= "STUB"
 
 docker/build-ansible: ansible/lint
-	@docker buildx build --quiet --tag ${BRANCH}/ansible:${REV} --file Dockerfile.ansible .
+	@docker buildx build --quiet --tag ${BRANCH}/ansible:${REV} --file Dockerfile.deploy .
 .PHONY: docker/build-ansible
 
 docker/build-debug:
@@ -71,7 +71,7 @@ docker/build-debug:
 .PHONY: docker/build-debug
 
 docker/build-molecule: ansible/lint
-	@docker buildx build --tag ${BRANCH}/molecule:${REV} --target dry-run --file Dockerfile.ansible .
+	@docker buildx build --tag ${BRANCH}/molecule:${REV} --target dry-run --file Dockerfile.deploy .
 .PHONY: docker/build-molecule
 
 docker/debug: docker/build-debug ### Debug in Docker

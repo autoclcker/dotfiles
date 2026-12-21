@@ -2,8 +2,8 @@
 
 ARG REGISTRY=docker.io
 
-ARG OS_BASE=archlinux
-ARG OS_VERSION=base-20261018.0.612668@sha256:e43f1fd80e073992c5f173efbbbf65144170bf60aeb7369940087d63eacea8f4
+ARG OS_BASE=archlinux/archlinux
+ARG OS_VERSION=base-20261220.0.641360@sha256:9e70a357f286398a4858b8105744945d59a4000270ecf54bae6312732933ca7f
 
 # Download the dependencies
 FROM --platform=${BUILDPLATFORM} ${REGISTRY}/${OS_BASE}:${OS_VERSION} AS base
@@ -25,7 +25,7 @@ pacman-key --populate archlinux
 EOF
 RUN --mount=type=cache,target=/var/cache/pacman/pkg,sharing=locked \
     pacman --refresh --sync && pacman --needed --noconfirm --sync \
-        git>=2.55.* \
+        git>=2.56.* \
         make>=4.4.* \
         sudo>=1.9.17.* \
         && \

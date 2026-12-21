@@ -1,0 +1,23 @@
+---
+- name: Create
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Build Molecule image with BuildKit
+      community.docker.docker_image_build:
+        name: molecule_local/archlinux
+        tag: "latest"
+        path: "{{ molecule_scenario_directory }}"
+        dockerfile: Dockerfile
+        rebuild: always
+
+    - name: Create container instance
+      community.docker.docker_container:
+        name: "{{ item.name }}"
+        image: "{{ item.image }}"
+        state: started
+        command: "{{ item.command | default('sleep 1d') }}"
+        privileged: "{{ item.privileged | default(false) }}"
+        volumes: "{{ item.volumes | default(omit) }}"
+        cgroupns_mode: "{{ item.cgroupns_mode | default(omit) }}"
+      loop: "{{ molecule_yml.platforms }}"

@@ -2,8 +2,11 @@
 
 ARG REGISTRY=docker.io
 
+ARG BUILDX_BASE=docker/buildx-bin
+ARG BUILDX_VERSION=0.39.1@sha256:65035f720fc63f266620394a62edcde2318b3611ceb50b77af984578d011a0d6
+
 ARG CLIENT_BASE=dockereng/cli-bin
-ARG CLIENT_VERSION=29.9.2@sha256:da0f0ad7addaf959cb57b6eeeb0e58e6c054a96c9bad58a00595d7f67f49cd68
+ARG CLIENT_VERSION=29.10@sha256:24dc8d3c42a0ea6cd84c8ff65e9ed1a90119d8703d893b9ba01286d58a14ba4c
 
 ARG UV_BASE=astral/uv
 ARG UV_VERSION=0.13.6-trixie-slim@sha256:caa9f629fcb575ba2ed6ee160ec51e82e8444f6bdc3fc05c855b2636a5511eb8
@@ -25,7 +28,7 @@ WORKDIR ${SRCDIR}
 RUN --mount=target=/var/cache/apt,type=cache,sharing=locked \
     --mount=target=/var/lib/apt/lists,type=cache,sharing=locked \
     apt-get update && apt-get --yes --no-install-recommends install \
-        ca-certificates=20250419 \
+        ca-certificates=2025* \
         openssh-client=1:10.*
 RUN --mount=type=cache,target=/root/.cache/uv,sharing=shared \
     uv venv --python ${PYTHON_VERSION}
@@ -37,20 +40,24 @@ RUN --mount=type=bind,source=.ansible/requirements.yml,target=requirements.yml \
     uv run ansible-galaxy collection install --requirements-file requirements.yml
 
 # Download the Molecule dependencies
+FROM --platform=${BUILDPLATFORM} ${REGISTRY}/${BUILDX_BASE}:${BUILDX_VERSION} AS buildx
 FROM --platform=${BUILDPLATFORM} ${REGISTRY}/${CLIENT_BASE}:${CLIENT_VERSION} AS docker-cli
 FROM deps AS deps-molecule
+
+ARG SCENARIO=archlinux
 
 COPY --chmod=500 --link <<EOT /usr/local/bin/molecule-entrypoint.sh
 #!/bin/sh
 set -o errexit
 cd ${SRCDIR}/${ROLE_PATH}
-exec uv run molecule test
+exec uv run molecule test --scenario-name ${SCENARIO}
 EOT
-COPY --link --from=docker-cli /docker /bin/
+COPY --link --from=buildx /buildx /usr/local/lib/docker/cli-plugins/docker-buildx
+COPY --link --from=docker-cli /docker /bin/docker
 
 RUN --mount=type=bind,source=${ROLE_PATH}/molecule,target=molecule \
     --mount=type=cache,target=/root/.cache/uv,sharing=shared \
-    uv run molecule dependency
+    uv run molecule dependency --scenario-name ${SCENARIO}
 
 # Ansible code analysis
 FROM deps AS lint
