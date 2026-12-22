@@ -25,9 +25,9 @@ pacman-key --populate archlinux
 EOF
 RUN --mount=type=cache,target=/var/cache/pacman/pkg,sharing=locked \
     pacman --refresh --sync && pacman --needed --noconfirm --sync \
-        git>=2.56.* \
-        make>=4.4.* \
-        sudo>=1.9.17.* \
+        "git>=2.56" \
+        "make>=4.4" \
+        "sudo>=1.9.17" \
         && \
     printf '%s ALL=(ALL) NOPASSWD:ALL\n' "${USER}" >> /etc/sudoers.d/${USER} && \
     runuser ${USER} --login --command 'printf "make help" >> .bashrc'

@@ -28,8 +28,8 @@ WORKDIR ${SRCDIR}
 RUN --mount=target=/var/cache/apt,type=cache,sharing=locked \
     --mount=target=/var/lib/apt/lists,type=cache,sharing=locked \
     apt-get update && apt-get --yes --no-install-recommends install \
-        ca-certificates=2025* \
-        openssh-client=1:10.*
+        "ca-certificates=2025*" \
+        "openssh-client=1:10.*"
 RUN --mount=type=cache,target=/root/.cache/uv,sharing=shared \
     uv venv --python ${PYTHON_VERSION}
 RUN --mount=type=bind,source=.ansible/requirements.txt,target=requirements.txt \

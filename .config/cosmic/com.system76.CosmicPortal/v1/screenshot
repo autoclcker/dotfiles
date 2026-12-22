@@ -2,9 +2,9 @@
     save_location: Pictures,
     choice: Rectangle,
     last_rectangle: Some((
-        left: 1441,
-        top: 9,
-        right: 4093,
-        bottom: 2160,
+        left: 1798,
+        top: 146,
+        right: 5192,
+        bottom: 1762,
     )),
 )

@@ -22,8 +22,8 @@ DESKTOP_APPS_HOME ?= ${HOME}/.local/share/applications
 OH_MY_ZSH_HOME    ?= ${HOME}/.oh-my-zsh
 XDG_CONFIG_HOME   ?= ${HOME}/.config
 
-BRANCH != git branch --show-current
-REV != git rev-parse --short HEAD
+BRANCH != git branch --show-current 2>/dev/null
+REV != git rev-parse --short HEAD 2>/dev/null
 
 ansible/check-env-vars:
 	@for var in $(REMOTE_INSTALL_ENVS); do \
